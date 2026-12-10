@@ -1,3 +1,59 @@
+# 2d test · Abandoned Space Station v0.9.2
+Unzip the archive and open `index.html` in a browser. This build is plain HTML, JavaScript and Canvas — textures, sound packs and scripts all ship inside the archive. To move it to another computer, copy the whole unzipped folder.
+## Controls
+| Action | Input |
+| --- | --- |
+| Move | WASD or arrow keys |
+| Move and interact in the hall | Left-click the floor, a keepsake or an object |
+| Basic attack | J, or click the battle view; tap "Attack" on touch screens |
+| Character skill | K, or the matching skill button on touch screens |
+| Select attack slot | 1 for no weapon; 2 and 3 for the two weapon slots |
+| Trade, pick up, open chests, use portals | Press E when close, or click the interact button |
+| Pause and check progress | P, Esc, or the pause button |
+## Avatars and transformation
+The elf princess's portrait art, avatar, battle frames and Leaf-Feather Missile textures come from original artwork supplied by the user.
+Click "Avatar" in the top-right corner of the hall to choose between the default question mark and the elf princess. The choice is stored in the current browser and is kept through transformations.
+Click the Verdant Laurel anywhere in the hall and it flies to the player, transforming you into the elf princess on the spot. Click the Cruise Emblem or the Old Work Badge in the display case on the right and the player walks around the furniture to pick it up, then press T or click the transform button to use it. Each transformation shows the matching portrait; press Space or click to advance line by line. Click the pendant you carry to turn back into the astronaut.
+Dialogue boxes show the speaker's portrait. When you turn back with the pendant, the elf princess and astronaut portraits switch as each of them speaks.
+| Form | Unarmed basic attack | Skill |
+| --- | --- | --- |
+| Astronaut | Escort-drone shots | Overload Current — a straight-line burst that damages and briefly stuns enemies |
+| Elf princess | Leaf-Feather Missile | Time-Seam Pulse — slows nearby enemies and clears enemy bullets around you |
+| Cruise navigator | Star-Mark Rapid Fire | Star-Trail Blink — a short blink that damages enemies along the path |
+| Maintenance engineer | Piston Fist | Mag-Pressure Barrier — knocks back nearby enemies and briefly blocks enemy bullets |
+## Weapons and stages
+The camera follows the player and pulls back while you explore, then zooms in and frames the current room when combat starts. Stage 1 shows the current objective at the top of the screen. You can pick slot 2 or 3 first and spend your starting gold at the merchant, or walk straight into the transit room and start fighting. Clear the three areas, open the chest, then step into the portal to move on. The merchant, reward chest and portal can all be clicked directly, or used with E when you are close.
+You start with 22 gold. The merchant near each stage entrance stocks four weapons, one of each. Press 2 or 3 first, then trade or pick up. If both slots are full, the new weapon replaces the equipped one and the old weapon drops at your feet with its remaining ammo. In state `1` you cannot pick up or buy anything.
+| Weapon | Type | Behaviour |
+| --- | --- | --- |
+| Phantasmal Scythe | Magic melee | Wide sweeping arc, costs 7 mana |
+| Grimoire | Magic ranged | Fires magic bolts, costs 6 mana |
+| Spear | Physical melee | Straight thrust |
+| Pistol | Physical ranged | 6-round magazine, reloads automatically when empty |
+Mana regenerates over time. Clear each area, win the final fight, open the chest for gold, then take the portal. Weapons and gold carry over between stages. Opening the chest on stage 5 returns you to the hall automatically. "Back to title" in the pause menu ends the run and returns to the title screen.
+## Voice packs travel with the game
+1. Open "Voice Studio" from "Settings" in the idle hall, then locate entries by character and line type.
+2. Click "Generate voice pack", then download `voice-pack.js`.
+3. Put the downloaded file into the game's `voice/` folder, overwriting the file of the same name. Reopen the game to load it. In browsers that allow writing to the directory, the UI also offers a direct save option.
+4. Copy or zip the whole game folder and send it to another computer — the voice data travels with `voice/voice-pack.js`. If you only import in the browser, edits stay as a draft in that browser.
+## Project layout
+| Folder | Contents |
+| --- | --- |
+| `player/` | Movement, damage, skills, character config and atlas reading |
+| `player/art/` | Per-character dialogue portraits and battle atlases |
+| `avatars/` | Default question mark, elf princess avatar and the avatar list |
+| `weapons/` | Weapon config, attack logic, equipment and magazines, plus weapon and chest textures |
+| `projectiles/` | Projectiles, hit detection, lifetime and effect drawing |
+| `enemies/` | Slimes, abandoned robots, behaviour and textures |
+| `rooms/` | Room templates, walls and room combat; only the current battle room's enemies spawn |
+| `rooms/hall/` | Hall collision mesh, keepsakes and interactable object textures |
+| `dungeon/` | Five-stage progress, merchant, drops, rewards and stage transitions |
+| `ui/` | Title, hall, controls, mana bar, equipment bar, pause and minimap |
+| `voice/` | Line index, voice studio and the transferable `voice-pack.js` |
+
+
+
+
 # 2d test · 废弃空间站 v0.9.2
 
 解压 ZIP 后，用浏览器打开 `index.html`。这个版本采用 HTML、JavaScript 和 Canvas，贴图、声音包与脚本都在压缩包里。移动到其他电脑时，请复制整个解压后的文件夹。
