@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c1422">
+  <link rel="icon" href="data:,">
+  <title>2d test</title>
+  <link rel="stylesheet" href="ui/title.css">
+  <link rel="stylesheet" href="ui/hub.css">
+  <link rel="stylesheet" href="ui/avatars.css">
+  <link rel="stylesheet" href="ui/battle.css">
+  <link rel="stylesheet" href="ui/studio.css">
+</head>
+<body>
+<main class="stage" data-state="title" aria-label="2d test">
+    <div class="art" aria-hidden="true"></div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="texture" aria-hidden="true"></div>
+    <div class="frame" aria-hidden="true"></div>
+    <div class="surge" aria-hidden="true"></div>
+
+    <button class="sound" type="button" aria-label="音效" aria-pressed="true">
+      <span class="sound-icon" aria-hidden="true"></span>
+      <span>音效开</span>
+    </button>
+
+    <a id="release-download" class="hub-link release-download" href="/get" hidden>下载到电脑</a>
+    <section class="menu" aria-labelledby="game-title">
+      <div class="signal" aria-hidden="true"></div>
+      <h1 class="logo" id="game-title"><span>2d</span> test</h1>
+      <button class="start" type="button" aria-keyshortcuts="Enter">
+        开始游戏 <kbd aria-hidden="true">ENTER</kbd>
+      </button>
+    </section>
+
+    <section class="arrival" aria-labelledby="arrival-title" hidden>
+      <div class="signal" aria-hidden="true"></div>
+      <h2 id="arrival-title">舱门已开启</h2>
+      <button class="back" type="button" aria-keyshortcuts="Escape">返回标题</button>
+    </section>
+
+    <p class="screen-reader" role="status"></p>
+  </main>
+<section id="lobby" class="hub screen" aria-labelledby="lobby-title" hidden>
+  <div id="hub-controls" class="hub-controls">
+    <header class="hub-head">
+      <div>
+        <p class="hub-location"><i aria-hidden="true"></i> 废弃空间站</p>
+        <h1 id="lobby-title">待机大厅</h1>
+      </div>
+      <p id="report" class="hub-report" role="status" hidden></p>
+      <div class="hub-head-actions">
+        <button class="hub-link profile-avatar" id="choose-avatar" type="button" aria-haspopup="dialog">
+          <img id="current-avatar" class="avatar-face" src="avatars/question.webp" width="32" height="32" alt="">
+          <span>头像</span>
+        </button>
+        <button class="hub-link" id="open-hall-settings" type="button" aria-haspopup="dialog">设置</button>
+        <button class="hub-link" id="title-back" type="button">返回主界面</button>
+      </div>
+    </header>
+    <div id="hub-room" class="hub-room" aria-label="可走动的遗物大厅">
+      <canvas id="hall-floor" class="hall-floor" width="640" height="384" aria-hidden="true"></canvas>
+      <div class="hub-objects">
+        <button class="hall-object" data-object="terminal" type="button"><canvas width="96" height="96" aria-hidden="true"></canvas><span>航行终端</span></button>
+        <button class="hall-object" data-object="planter" type="button"><canvas width="96" height="96" aria-hidden="true"></canvas><span>温室培养舱</span></button>
+        <button class="hall-object" data-object="monitor" type="button"><canvas width="96" height="96" aria-hidden="true"></canvas><span>故障监视器</span></button>
+        <button class="hall-object" data-object="radio" type="button"><canvas width="96" height="96" aria-hidden="true"></canvas><span>旧式通讯器</span></button>
+      </div>
+
+      <button id="portal-entry" class="hall-object portal-entry" type="button" aria-label="通过时空门进入关卡"><canvas width="152" height="110" aria-hidden="true"></canvas><span>进入关卡</span></button>
+
+      <div id="personal-bed" class="bed-area">
+        <canvas id="bed-sprite" width="310" height="270" aria-hidden="true"></canvas>
+        <button id="bed-rest" type="button" class="hall-object bed-rest"><span>自己的床</span></button>
+      </div>
+      <button id="crown-relic" type="button" class="hall-object crown-relic">
+        <canvas id="crown-sprite" width="60" height="43" aria-hidden="true"></canvas><span>青叶桂冠</span>
+      </button>
+      <canvas id="crown-flight" class="crown-flight" width="72" height="54" aria-hidden="true" hidden></canvas>
+
+      <div class="hero-place" id="hall-actor">
+        <div class="hero-stand">
+          <canvas id="lobby-hero" width="330" height="270" aria-hidden="true"></canvas>
+          <button id="necklace" class="necklace-control" aria-label="精灵公主信物 2，随身项链" title="精灵公主信物 2 · 随身项链" type="button">
+            <span class="necklace-stone" aria-hidden="true"></span><span class="necklace-caption">随身项链</span>
+          </button>
+          <span id="necklace-show" class="necklace-show" aria-hidden="true" hidden>
+            <canvas id="necklace-sprite" width="98" height="110"></canvas>
+          </span>
+          <span id="necklace-aside" class="necklace-aside" role="status" hidden>我在。</span>
+          <span id="active-charm" class="active-charm" aria-hidden="true" hidden></span>
+        </div>
+        <div class="hero-caption"><span>当前形态</span><strong id="current-form">太空人</strong></div>
+      </div>
+
+      <aside class="relics cabinet" aria-label="信物展品柜">
+        <canvas id="cabinet-sprite" width="338" height="330" aria-hidden="true"></canvas>
+        <button class="relic exhibit" data-relic="navigator" type="button" aria-label="取出巡航徽记">
+          <canvas id="navigator-exhibit" width="108" height="116" aria-hidden="true"></canvas>
+          <span class="exhibit-label" aria-hidden="true">巡航徽记</span>
+        </button>
+        <button class="relic exhibit" data-relic="mechanic" type="button" aria-label="取出旧工牌">
+          <canvas id="mechanic-exhibit" width="108" height="116" aria-hidden="true"></canvas>
+          <span class="exhibit-label" aria-hidden="true">旧工牌</span>
+        </button>
+      </aside>
+
+      <p id="hub-toast" class="hub-toast" role="status" hidden></p>
+    </div>
+    <footer class="hub-footer">
+      <div><p id="form-details"></p><p class="hall-help">左键移动或拾取信物 · WASD / 方向键移动</p></div>
+      <button id="transform" class="launch hall-transform" type="button" aria-keyshortcuts="T"><kbd aria-hidden="true">T</kbd><span>变身</span></button>
+    </footer>
+  </div>
+
+  <dialog id="avatar-picker" class="avatar-picker" aria-labelledby="avatar-title">
+    <form method="dialog" class="avatar-picker-head">
+      <h2 id="avatar-title">选择头像</h2>
+      <button class="hub-link" type="submit">关闭</button>
+    </form>
+    <div id="avatar-options" class="avatar-options" role="group" aria-labelledby="avatar-title"></div>
+  </dialog>
+
+  <dialog id="hall-settings" class="avatar-picker" aria-labelledby="hall-settings-title">
+    <form method="dialog" class="avatar-picker-head">
+      <h2 id="hall-settings-title">大厅设置</h2>
+      <button class="hub-link" type="submit">关闭</button>
+    </form>
+    <button class="hub-link" id="voice-admin-hall" type="button">语音编译区</button>
+  </dialog>
+
+  <div id="dialogue" class="hub-dialogue" role="dialog" aria-modal="true" aria-labelledby="dialogue-speaker" hidden>
+    <div id="projection" class="projection" hidden>
+      <div id="projection-hero" aria-hidden="true"></div>
+      <i aria-hidden="true"></i>
+      <button id="inspect-royal-crown" class="inspect-royal-crown" type="button" aria-expanded="false" hidden>查看桂冠</button>
+      <span id="royal-crown-detail" class="royal-crown-detail" hidden>
+        <canvas id="royal-crown-sprite" width="134" height="74" aria-hidden="true"></canvas><span>青叶桂冠</span>
+      </span>
+    </div>
+    <div class="dialogue-card">
+      <div class="dialogue-copy">
+        <strong id="dialogue-speaker"></strong>
+        <p id="dialogue-line" aria-live="polite" aria-atomic="true"></p>
+      </div>
+      <button id="dialogue-next" class="dialogue-next" type="button">继续 <kbd aria-hidden="true">SPACE</kbd></button>
+    </div>
+  </div>
+
+  <div id="portal-cinematic" class="portal-cinematic" aria-label="穿过时空门" hidden>
+    <div aria-hidden="true"></div>
+    <p role="status">正在穿过时空门</p>
+  </div>
+</section>
+
+<section id="level" class="level screen" aria-label="废弃空间站关卡" hidden>
+  <canvas id="station-view" aria-label="空间站俯视战斗画面"></canvas>
+  <div id="world-prompts" class="world-prompts" aria-label="场景互动">
+    <button class="world-prompt" data-action="shop" type="button" hidden></button>
+    <button class="world-prompt" data-action="chest" type="button" hidden></button>
+    <button class="world-prompt" data-action="next" type="button" hidden></button>
+  </div>
+  <div class="level-hud">
+    <div class="hud-info">
+      <span id="floor-label" class="hud-station">废弃空间站</span>
+      <strong id="room-label">登陆舱</strong>
+      <div class="health-row" aria-label="生命"><div id="health" class="health-bars"></div><span id="health-value"></span></div>
+      <div class="mana-row"><span>蓝</span><div class="mana-track" aria-hidden="true"><div id="mana-bar"></div></div><span id="mana-value"></span></div>
+      <div class="hud-actions"><span id="gold-count" class="coins"></span><button id="pause-button" class="battle-pause-button" type="button" aria-keyshortcuts="Escape P">暂停</button></div>
+    </div>
+    <div class="hud-map">
+      <canvas id="station-map" width="160" height="88" aria-label="空间站小地图"></canvas>
+      <span id="room-count"></span>
+    </div>
+  </div>
+  <div class="battle-guidance">
+    <p id="first-floor-guide" class="first-floor-guide" hidden><strong>首关目标</strong><span aria-live="polite"></span></p>
+    <p id="mission-status" class="mission-status" role="status"></p>
+  </div>
+  <div class="inventory" aria-label="武器切换">
+    <button type="button" data-slot="0"><kbd>1</kbd><b>徒手</b></button>
+    <button type="button" data-slot="1"><kbd>2</kbd><canvas width="26" height="25" aria-hidden="true"></canvas><b>空槽</b><small></small></button>
+    <button type="button" data-slot="2"><kbd>3</kbd><canvas width="26" height="25" aria-hidden="true"></canvas><b>空槽</b><small></small></button>
+  </div>
+  <div class="control-layer">
+    <p class="move-hint"><kbd>WASD</kbd><span>移动</span><kbd>鼠标</kbd><span>瞄准</span></p>
+    <div id="stick" class="stick" aria-label="移动摇杆"><span></span></div>
+    <div class="action-buttons">
+      <button id="interact" class="combat-button action-interact" type="button" aria-keyshortcuts="E" hidden><kbd>E</kbd><strong></strong></button>
+      <button id="attack" class="combat-button attack" type="button" aria-label="攻击，快捷键 J"><kbd>J</kbd><strong>攻击</strong></button>
+      <button id="skill" class="combat-button skill" type="button" aria-label="技能，快捷键 K"><kbd>K</kbd><strong>技能</strong><small id="cooldown"></small></button>
+    </div>
+  </div>
+  <div id="pause-panel" class="battle-pause" role="dialog" aria-modal="true" aria-labelledby="pause-heading" hidden>
+    <div class="pause-card">
+      <h2 id="pause-heading">游戏已暂停</h2>
+      <p id="pause-progress"></p>
+      <button id="resume-game" class="launch" type="button">继续游戏</button>
+      <button id="pause-title" class="hub-link" type="button">返回主界面</button>
+    </div>
+  </div>
+  <div id="merchant-panel" class="battle-pause" role="dialog" aria-modal="true" aria-labelledby="merchant-heading" hidden>
+    <div class="merchant-card">
+      <header><div><h2 id="merchant-heading">中转商人</h2><p id="merchant-floor"></p></div><button id="merchant-close" class="hub-link" type="button">关闭</button></header>
+      <div class="merchant-state"><strong id="merchant-gold" class="coins"></strong><div class="merchant-slots" aria-label="选择装备槽"><button data-shop-slot="1" type="button">选 2 号槽</button><button data-shop-slot="2" type="button">选 3 号槽</button></div></div>
+      <div id="merchant-list" class="merchant-list"></div>
+      <p id="merchant-note" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section class="voice-studio" id="voice-studio" aria-labelledby="voice-title" hidden>
+  <header class="voice-header">
+    <div>
+      <p>2d test · 角色语音</p>
+      <h1 id="voice-title">管理员编译区</h1>
+    </div>
+    <button class="hub-link" id="voice-exit" type="button">返回游戏</button>
+  </header>
+  <div class="voice-workspace">
+    <div class="voice-editor">
+      <div class="voice-filters">
+        <label>人物 <select id="voice-person"></select></label>
+        <label>类型 <select id="voice-kind"></select></label>
+      </div>
+      <div id="voice-entries" class="voice-entries" aria-label="台词与录音"></div>
+      <input type="file" id="voice-file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.webm,.flac" hidden>
+    </div>
+    <aside class="voice-export-panel" aria-labelledby="voice-export-title">
+      <h2 id="voice-export-title">保存语音包</h2>
+      <p>选文件替换单句录音。保存后，把整个游戏文件夹压缩转发，语音会一并保留。</p>
+      <p id="voice-total" class="voice-total"></p>
+      <button class="launch" id="voice-export" type="button">生成语音包</button>
+      <div id="voice-save-actions" class="voice-save-actions" hidden>
+        <a class="launch" id="voice-download" download="voice-pack.js">下载 voice-pack.js</a>
+        <div>
+          <button class="hub-link" id="voice-save-as" type="button" hidden>保存到 voice 文件夹</button>
+        </div>
+      </div>
+      <p id="voice-notice" class="voice-notice" role="status" aria-live="polite"></p>
+    </aside>
+  </div>
+</section>
+
+  <script src="voice/voice-pack.js"></script>
+  <script src="voice/dialogues.js"></script>
+  <script src="ui/title.js"></script>
+  <script src="rooms/templates.js"></script>
+  <script src="rooms/hall/layout.js"></script>
+  <script src="player/abilities.js"></script>
+  <script src="player/profiles.js"></script>
+  <script src="player/art.js"></script>
+  <script src="player/atlases.js"></script>
+  <script src="enemies/enemy.js"></script>
+  <script src="enemies/sprites.js"></script>
+  <script src="weapons/catalog.js"></script>
+  <script src="projectiles/projectile.js"></script>
+  <script src="projectiles/draw.js"></script>
+  <script src="rooms/room.js"></script>
+  <script src="rooms/scene.js"></script>
+  <script src="player/player.js"></script>
+  <script src="player/draw.js"></script>
+  <script src="dungeon/floors.js"></script>
+  <script src="dungeon/session.js"></script>
+  <script src="ui/map.js"></script>
+  <script src="ui/tutorial.js"></script>
+  <script src="ui/battle.js"></script>
+  <script src="ui/camera.js"></script>
+  <script src="ui/input.js"></script>
+  <script src="avatars/catalog.js"></script>
+  <script src="ui/avatars.js"></script>
+  <script src="ui/hall-map.js"></script>
+  <script src="ui/hub.js"></script>
+  <script src="voice/studio.js"></script>
+</body>
+</html>

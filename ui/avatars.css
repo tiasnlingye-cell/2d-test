@@ -1,0 +1,43 @@
+.avatar-face {
+  image-rendering: pixelated;
+  border: 2px solid #ba945e;
+  background: #111c25;
+  object-fit: contain;
+}
+.profile-avatar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 4px;
+}
+.profile-avatar .avatar-face { display: block; width: 30px; height: 30px; }
+.avatar-picker {
+  width: min(360px, calc(100% - 28px));
+  padding: 18px;
+  color: #ebf8ee;
+  border: 1px solid #87dfc2;
+  background: #10242f;
+  box-shadow: 0 10px 26px #020810c9, inset 0 0 0 4px #23404a;
+}
+.avatar-picker::backdrop { background: #040d17b8; }
+.avatar-picker-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.avatar-picker-head h2 { margin: 0; font-size: 1.25rem; }
+.avatar-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.avatar-option {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 12px 6px;
+  color: inherit;
+  background: #132d38;
+  border: 1px solid #5f938f;
+}
+.avatar-option .avatar-face { max-width: 100%; height: auto; }
+.avatar-option:hover { background: #1d3d46; }
+.avatar-option[aria-pressed=true] { border-color: #f9cc85; color: #ffe7ad; }
+.avatar-option:focus-visible { outline: 2px solid #b1fce5; outline-offset: 2px; }
+@media (max-width: 430px) {
+  .profile-avatar span { display: none; }
+  .profile-avatar { padding: 3px; }
+  .profile-avatar .avatar-face { width: 24px; height: 24px; }
+}
