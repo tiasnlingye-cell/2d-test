@@ -1,0 +1,30 @@
+name: Publish foundry test 3
+on:
+  push:
+    branches: [release/foundry-test3]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/v0.9.2-test.3
+          persist-credentials: false
+      - name: Package and publish test build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = 4cbd6bded098d62787adcb3c51044be117a86e56
+          tag=v0.9.2-test.3
+          file=2d-test-$tag.zip
+          git archive --prefix=2d-test-foundry-test3/ -o "$file" HEAD
+          unzip -tq "$file"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$file"
+            gh release edit "$tag" --draft=false --prerelease
+          else
+            gh release create "$tag" "$file" --verify-tag --prerelease --title '2d-test · 机械废都 · 测试版 3' --notes '修复荆棘浅滩和月坛首次进入时卡死，放大头像和文字，新增独立地图机械废都。完整解压后打开 index.html，点击大厅时空门选图。按 P 可保存并返回大厅。'
+          fi
