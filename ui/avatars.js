@@ -2,7 +2,7 @@ const avatarPicker = document.getElementById('avatar-picker');
 const avatarTrigger = document.getElementById('choose-avatar');
 const currentAvatar = document.getElementById('current-avatar');
 const avatarOptions = document.getElementById('avatar-options');
-const avatarStorageKey = '2d-test-player-avatar';
+const avatarStorageKey = '2d-test:beta:player-avatar';
 let selectedAvatar = 'question';
 
 try {

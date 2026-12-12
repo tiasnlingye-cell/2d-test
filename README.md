@@ -1,4 +1,7 @@
 # 2d test · Abandoned Space Station v0.9.2
+> **测试版 1** · 请单独解压。头像、音效和浏览器中的自定义语音与稳定版隔离。关卡进度仍只保留在本局。导出语音包时请保存到测试版目录。
+>
+> [稳定版下载](https://github.com/tiasnlingye-cell/2d-test/releases/tag/v0.9.2) · 测试改动提交到 `develop`，正式发布前请恢复稳定版的存储键和标题。
 Unzip the archive and open `index.html` in a browser. This build is plain HTML, JavaScript and Canvas — textures, sound packs and scripts all ship inside the archive. To move it to another computer, copy the whole unzipped folder.
 ## Controls
 | Action | Input |

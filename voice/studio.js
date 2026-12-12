@@ -64,7 +64,7 @@ function resolveVoice(key) {
 
 function openVoiceDatabase() {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open('2d-test-voice-studio', 1);
+    const request = indexedDB.open('2d-test:beta:voice-studio', 1);
     request.onupgradeneeded = () => request.result.createObjectStore('edits');
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);

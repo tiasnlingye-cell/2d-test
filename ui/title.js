@@ -10,7 +10,7 @@
     let audio;
     let openingTimer;
 
-    try { soundEnabled = localStorage.getItem('2d-test-sound') !== 'off'; } catch {}
+    try { soundEnabled = localStorage.getItem('2d-test:beta:sound') !== 'off'; } catch {}
 
     function updateSoundButton() {
       sound.setAttribute('aria-pressed', String(soundEnabled));
@@ -77,7 +77,7 @@
     sound.addEventListener('click', () => {
       soundEnabled = !soundEnabled;
       updateSoundButton();
-      try { localStorage.setItem('2d-test-sound', soundEnabled ? 'on' : 'off'); } catch {}
+      try { localStorage.setItem('2d-test:beta:sound', soundEnabled ? 'on' : 'off'); } catch {}
       if (soundEnabled) playSignal();
     });
     start.addEventListener('click', beginOpening);
