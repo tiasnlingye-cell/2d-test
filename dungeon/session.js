@@ -6,10 +6,10 @@ let simulationDebt=0;
 let gamePaused=false;
 let merchantOpen=false;
 
-function startStationLevel(form='astronaut') {
+function startStationLevel(form='astronaut',world='training',snapshot=null) {
   const character=CHARACTERS[form];
   run={
-    character,form,gold:22,slot:0,weapons:[null,null],t:0,result:'',
+    world,character,form,gold:22,slot:0,weapons:[null,null],t:0,result:'',
     player:{hp:character.hp,radius:11,facing:1,spriteView:"front",attackFacing:1,attackMotion:0,phase:0,mana:36,maxMana:36},
     companion:character.drone ? { facing:1 } : null
   };
@@ -18,7 +18,9 @@ function startStationLevel(form='astronaut') {
   resetInput();
   cursor.active=false;
   resizeStation();
-  beginFloor(0);
+  beginFloor(snapshot?.floor||0);
+  if(snapshot)restoreWorld(snapshot);
+  saveWorld();
   resumeClock();
 }
 
@@ -32,12 +34,14 @@ function simulateStation(dt) {
   run.flash=Math.max(0,run.flash-dt);
   if (run.t>run.messageUntil && mission.textContent) mission.textContent='';
   if (run.ending>0) {
+
     run.ending-=dt;
     if (run.ending<=0) { showStationLobby(run.result); return; }
   } else {
     updateWeapons(dt);
     movePlayer(dt);
-    updateEnemies(dt);
+    if(inForest())forestTick(dt);
+    if(!run.ending)updateEnemies(dt);
     if (!run.ending) updateProjectiles(dt);
     run.enemies=run.enemies.filter(enemy=>enemy.hp>0);
     if (!run.ending && run.active && !run.enemies.length) completeArea();

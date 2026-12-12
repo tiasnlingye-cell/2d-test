@@ -1,5 +1,5 @@
 function beginFloor(index) {
-  const plan=makePlan(index);
+  const plan=worlds[run.world].plan(index);
   run.plan=plan;
   run.floor=index;
   run.active=null;
@@ -30,7 +30,9 @@ function finishRun(won) {
   if (run.ending) return;
   run.result=won
     ? '已完成 5 关 · 关闭裂隙 · 剩余 '+run.gold+' 金币'
-    : '第 '+(run.floor+1)+' 关探索中断 · 可重新出发';
+    : '第 '+(run.floor+1)+' 关探索中断 · 可从存档继续';
+  if(inForest())run.result=won?'永昼森林 · 古树重获新生':'探索中断 · 可从上次存档继续';
+  if(won)storeWorld({won:true});
   run.ending=won ? 1.2 : 1;
   run.projectiles.length=0;
   if (won) run.effects.push({ ...run.plan.exit,radius:180,t:0,duration:1,color:'#b192ff' });
@@ -40,6 +42,7 @@ function finishRun(won) {
 function completeArea() {
   const room=run.active;
   run.cleared.add(room.id);
+  run.roots=[];
   run.active=null;
   run.projectiles.length=0;
   const recovered=run.player.hp<run.character.hp;
@@ -48,10 +51,14 @@ function completeArea() {
   playSignal(false);
   if (room.id==='rift') {
     run.chest={ ...run.plan.reward, open:false, gold:24+run.floor*7 };
-    notify('本关奖励箱已出现，靠近按 E 开启',3.2);
+    notify('奖励箱已出现，靠近按 E 开启',3.2);
+  } else if(inForest()){
+    run.gold+=8;
+    notify(room.label+' · 金币 +8'+(finalUnlocked()?' · 圣所已开启':''),2.4);
   } else {
     notify(finalUnlocked() ? '通向传送室的闸门已开启' : '区域已清理'+(recovered ? ' · 回复 1 点生命' : ''),2.4);
   }
+  saveWorld();
 }
 
 function floorInteractions() {
@@ -103,9 +110,10 @@ function useFloorInteraction(action=floorInteraction()) {
     run.gold+=run.chest.gold;
     particleBurst(run.chest.x,run.chest.y,'#ffdb82',18);
     playSignal(false);
-    if (run.floor===TOTAL_FLOORS-1) finishRun(true);
+    if (inForest() || run.floor===TOTAL_FLOORS-1) finishRun(true);
     else notify('金币 +'+run.chest.gold+' · 前方传送门已解锁',3);
   } else if (action.type==='next') beginFloor(run.floor+1);
+  saveWorld();
   updateHud();
   return true;
 }

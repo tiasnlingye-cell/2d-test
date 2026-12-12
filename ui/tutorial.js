@@ -1,6 +1,7 @@
 const guide = document.getElementById('first-floor-guide');
 
 function firstFloorObjective() {
+  if(inForest()&&!run.ending)return forestGoal();
   if (run.floor!==0 || run.ending) return '';
   if (run.chest?.open) return '前往发光的传送门，进入第 2 关。';
   if (run.chest) return '区域 3/3 已清理。靠近金币奖励箱，点击或按 E 开箱。';
@@ -18,7 +19,8 @@ function firstFloorObjective() {
 
 function updateFirstFloorGuide() {
   const objective = firstFloorObjective();
+  setText(guide.firstElementChild,inForest()?'森林目标':'首关目标');
   guide.hidden = !objective;
   setText(guide.lastElementChild,objective);
-  guide.classList.toggle('choose-slot',Boolean(objective && !run.seen.has('cargo') && !run.slot && !run.weapons.some(Boolean)));
+  guide.classList.toggle('choose-slot',Boolean(!inForest() && objective && !run.seen.has('cargo') && !run.slot && !run.weapons.some(Boolean)));
 }

@@ -18,5 +18,7 @@ function enterArea(room) {
     return { ...ordered[i],kind,spec,hp:spec.hp,radius:spec.radius,stun:0,disabled:0,hit:0,
       spit:.84+i*.25,phase:i*1.7,dir:i%2 ? -1 : 1 };
   });
+  run.rootClock=1.5;
+  if(inForest() && room.id==='rift')Object.assign(run.enemies[0],{x:1920,y:768,spit:2});
   notify(room.label+' · 清理敌人后开门',1.8);
 }

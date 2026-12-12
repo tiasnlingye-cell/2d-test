@@ -1,5 +1,11 @@
 # 2d test · Abandoned Space Station v0.9.2
-> **测试版 1** · 请单独解压。头像、音效和浏览器中的自定义语音与稳定版隔离。关卡进度仍只保留在本局。导出语音包时请保存到测试版目录。
+> **测试版 2 · 时空门与永昼森林**　请单独解压，打开 index.html。进入大厅后点击时空门选图。头像、音效、自定义语音和地图进度均与稳定版隔离。
+
+- **永昼森林**　从营地向右到回音泉，上下两座祭坛都清理后，向东进入古树圣所。绕行外侧支路可赚额外金币。泉水可恢复一次生命。躲开红圈，利用石柱挡住飞弹。击败古树后按 E 开箱返回。
+- **训练空间站**　保留原有五关和关间装备、金币继承。
+- **存档**　清场、交易、暂停时自动保存。按 P 或 Esc，选择「保存并返回大厅」可切换地图。继续时恢复上次出战角色。战败可读上次存档，通关后可重开。存档在当前浏览器与站点本地，直接打开文件时浏览器可能按路径隔离或禁用存储。换电脑、换端口或移动游戏目录可能无法读取。
+- **目录**　选图和存档位于 portal/，原五关在 maps/training/，森林布局、场景和首领在 maps/forest/。角色、商人、武器和战斗系统由两张地图共享。
+
 >
 > [稳定版下载](https://github.com/tiasnlingye-cell/2d-test/releases/tag/v0.9.2) · 测试改动提交到 `develop`，正式发布前请恢复稳定版的存储键和标题。
 Unzip the archive and open `index.html` in a browser. This build is plain HTML, JavaScript and Canvas — textures, sound packs and scripts all ship inside the archive. To move it to another computer, copy the whole unzipped folder.

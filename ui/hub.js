@@ -348,7 +348,7 @@ hubRoom.addEventListener('click', event => {
   goInHall({x:(event.clientX-rect.left)/rect.width,y:(event.clientY-rect.top)/rect.height});
 });
 document.addEventListener('keydown', event => {
-  if (stationLobby.hidden || avatarPicker.open || hallSettings.open) return;
+  if (stationLobby.hidden || atlas.open || avatarPicker.open || hallSettings.open) return;
   if (conversation) {
     if (event.code === 'Space') {
       event.preventDefault();
@@ -420,11 +420,14 @@ function leaveToTitle() {
   returnToTitle();
 }
 
-portalEntry.addEventListener('click', () => {
+portalEntry.addEventListener('click', () => {if(!hall.locked && !conversation && !atlas.open)showWorlds()});
+function travel(world,snapshot){
   if (hall.locked || conversation) return;
   hall.locked = true;
   hubControls.inert = true;
   stopHallWalking();
+  warp.querySelector('p').textContent='正在前往 · '+worlds[world].title;
+  warp.style.filter=world==='forest'?'hue-rotate(-105deg)':'';
   warp.hidden = false;
   playSignal(true);
   hall.portalTimer = window.setTimeout(() => {
@@ -434,9 +437,9 @@ portalEntry.addEventListener('click', () => {
     hall.locked = false;
     cancelAnimationFrame(hall.frame);
     stationLevel.hidden = false;
-    startStationLevel(activeForm);
+    startStationLevel(snapshot?.form||activeForm,world,snapshot);
   }, 2000);
-});
+}
 toTitleButton.addEventListener('click', leaveToTitle);
 
 function redrawHallAssets() {

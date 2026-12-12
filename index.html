@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0c1422">
   <link rel="icon" href="data:,">
-  <title>2d-test · v0.9.2 测试版 1</title>
+  <title>2d-test · v0.9.2 测试版 2</title>
   <link rel="stylesheet" href="ui/title.css">
   <link rel="stylesheet" href="ui/hub.css">
   <link rel="stylesheet" href="ui/avatars.css">
   <link rel="stylesheet" href="ui/battle.css">
   <link rel="stylesheet" href="ui/studio.css">
+<link rel="stylesheet" href="portal/worlds.css">
 </head>
 <body>
 <main class="stage" data-state="title" aria-label="2d test">
@@ -28,7 +29,7 @@
     <a id="release-download" class="hub-link release-download" href="/get" hidden>下载到电脑</a>
     <section class="menu" aria-labelledby="game-title">
       <div class="signal" aria-hidden="true"></div>
-      <span style="color:#a5ffe4;font: bold 14px monospace">v0.9.2 · 测试版 1</span>
+      <span style="color:#a5ffe4;font: bold 14px monospace">v0.9.2 · 测试版 2</span>
       <h1 class="logo" id="game-title"><span>2d</span> test</h1>
       <button class="start" type="button" aria-keyshortcuts="Enter">
         开始游戏 <kbd aria-hidden="true">ENTER</kbd>
@@ -37,7 +38,7 @@
 
     <section class="arrival" aria-labelledby="arrival-title" hidden>
       <div class="signal" aria-hidden="true"></div>
-      <span style="color:#a5ffe4;font: bold 14px monospace">v0.9.2 · 测试版 1</span>
+      <span style="color:#a5ffe4;font: bold 14px monospace">v0.9.2 · 测试版 2</span>
       <h2 id="arrival-title">舱门已开启</h2>
       <button class="back" type="button" aria-keyshortcuts="Escape">返回标题</button>
     </section>
@@ -70,7 +71,7 @@
         <button class="hall-object" data-object="radio" type="button"><canvas width="96" height="96" aria-hidden="true"></canvas><span>旧式通讯器</span></button>
       </div>
 
-      <button id="portal-entry" class="hall-object portal-entry" type="button" aria-label="通过时空门进入关卡"><canvas width="152" height="110" aria-hidden="true"></canvas><span>进入关卡</span></button>
+      <button id="portal-entry" class="hall-object portal-entry" type="button" aria-label="通过时空门进入关卡"><canvas width="152" height="110" aria-hidden="true"></canvas><span>时空门 · 选图</span></button>
 
       <div id="personal-bed" class="bed-area">
         <canvas id="bed-sprite" width="310" height="270" aria-hidden="true"></canvas>
@@ -156,8 +157,8 @@
   </div>
 </section>
 
-<section id="level" class="level screen" aria-label="废弃空间站关卡" hidden>
-  <canvas id="station-view" aria-label="空间站俯视战斗画面"></canvas>
+<section id="level" class="level screen" aria-label="时空探索关卡" hidden>
+  <canvas id="station-view" aria-label="俯视战斗画面"></canvas>
   <div id="world-prompts" class="world-prompts" aria-label="场景互动">
     <button class="world-prompt" data-action="shop" type="button" hidden></button>
     <button class="world-prompt" data-action="chest" type="button" hidden></button>
@@ -199,6 +200,7 @@
       <h2 id="pause-heading">游戏已暂停</h2>
       <p id="pause-progress"></p>
       <button id="resume-game" class="launch" type="button">继续游戏</button>
+      <button id="save-return" class="hub-link" type="button">保存并返回大厅</button>
       <button id="pause-title" class="hub-link" type="button">返回主界面</button>
     </div>
   </div>
@@ -245,6 +247,11 @@
   </div>
 </section>
 
+  <dialog id="worlds" aria-label="时空门">
+    <header><div><small>RIFT   /   02</small><h2>时空门 · 选择世界</h2></div><form method="dialog"><button>返回大厅</button></form></header>
+    <div class="routes"></div>
+    <p>地图独立存档 · 暂停可保存返回 · 继续时恢复上次角色</p>
+  </dialog>
   <script src="voice/voice-pack.js"></script>
   <script src="voice/dialogues.js"></script>
   <script src="ui/title.js"></script>
@@ -273,6 +280,11 @@
   <script src="avatars/catalog.js"></script>
   <script src="ui/avatars.js"></script>
   <script src="ui/hall-map.js"></script>
+  <script src="maps/training/plan.js"></script>
+  <script src="maps/forest/plan.js"></script>
+  <script src="maps/forest/guardian.js"></script>
+  <script src="maps/forest/scene.js"></script>
+  <script src="portal/worlds.js"></script>
   <script src="ui/hub.js"></script>
   <script src="voice/studio.js"></script>
 </body>

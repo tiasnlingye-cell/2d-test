@@ -57,7 +57,7 @@ function closeBattleOverlays() {
 function updateHud() {
   if (!run) return;
   const p=run.player;
-  setText(floorLabel,'第 '+(run.floor+1)+' / '+TOTAL_FLOORS+' 关 · '+FLOOR_NAMES[run.floor]);
+  setText(floorLabel,worldTitle());
   setText(roomLabel,run.area.label);
   const hp=p.hp+'/'+run.character.hp;
   if (hpValue.textContent!==hp) {
@@ -71,7 +71,7 @@ function updateHud() {
     manaBar.style.width=(mana/p.maxMana)*100+'%';
   }
   setText(goldCount,run.gold+' 金币');
-  setText(roomCount,'区域 '+run.cleared.size+' / '+(run.plan.rooms.length-1));
+  setText(roomCount,'区域 '+run.cleared.size+' / '+run.plan.rooms.filter(r=>r.wave.length).length);
   const cooldown=Math.ceil(p.skill);
   const remaining=cooldown ? cooldown+'s' : '';
   if (cooldownLabel.textContent!==remaining) {
@@ -122,16 +122,17 @@ function setGamePaused(paused) {
   pauseButton.setAttribute('aria-expanded',String(paused));
   resetInput();
   if (paused) {
+    saveWorld();
     cancelAnimationFrame(frameHandle);
-    setText(pauseProgress,'第 '+(run.floor+1)+' / '+TOTAL_FLOORS+' 关 · '+FLOOR_NAMES[run.floor]+
-      ' · 本关已清 '+run.cleared.size+' / '+(run.plan.rooms.length-1)+' · '+run.gold+' 金币');
+    setText(pauseProgress,worldTitle()+
+      ' · 本关已清 '+run.cleared.size+' / '+run.plan.rooms.filter(r=>r.wave.length).length+' · '+run.gold+' 金币');
     resumeButton.focus({preventScroll:true});
   } else { resumeClock(); pauseButton.focus({preventScroll:true}); }
 }
 
 function refreshMerchant() {
   if (!run || !merchantOpen) return;
-  setText(merchantFloor,'第 '+(run.floor+1)+' 关 · '+FLOOR_NAMES[run.floor]);
+  setText(merchantFloor,worldTitle());
   setText(merchantGold,run.gold+' 金币');
   for (const button of shopSlots) button.setAttribute('aria-pressed',String(run.slot===Number(button.dataset.shopSlot)));
   const rows=Object.entries(WEAPONS).map(([id,spec])=>{
@@ -169,6 +170,7 @@ function buyWeapon(id) {
   if (!equipWeapon(makeWeapon(id))) return;
   run.gold-=spec.price;
   run.stock.delete(id);
+  saveWorld();
   setText(merchantNote,'已购买'+spec.name+'，装入 '+(run.slot+1)+' 号槽。');
   refreshMerchant();
   updateHud();
@@ -200,7 +202,7 @@ shopSlots.forEach(button=>button.addEventListener('click',()=>chooseSlot(Number(
 pauseButton.addEventListener('click',()=>setGamePaused(true));
 resumeButton.addEventListener('click',()=>setGamePaused(false));
 merchantClose.addEventListener('click',closeMerchant);
-document.getElementById('pause-title').addEventListener('click',()=>leaveToTitle());
+document.getElementById('pause-title').addEventListener('click',()=>{saveWorld();leaveToTitle()});
 interactButton.addEventListener('click',()=>useFloorInteraction());
 for (const button of promptButtons) {
   button.addEventListener('click',()=>useFloorInteraction(floorInteractions().find(action=>action.type===button.dataset.action)));
