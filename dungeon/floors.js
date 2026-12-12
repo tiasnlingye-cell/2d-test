@@ -11,6 +11,7 @@ function beginFloor(index) {
   run.effects=[];
   run.particles=[];
   run.drops=[];
+  run.roots=[];
   run.stock=new Set(Object.keys(WEAPONS));
   run.chest=null;
   run.ending=0;

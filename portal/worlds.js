@@ -21,6 +21,7 @@ function restoreWorld(s){
   const plan=run.plan;
   Object.assign(run,s,{plan,area:plan.byId[s.area],active:plan.byId[s.active]||null,
     cleared:new Set(s.cleared),seen:new Set(s.seen),stock:new Set(s.stock)});
+  if(!Array.isArray(run.roots))run.roots=[];
   run.player.invulnerable=1;
   moveCamera(true);
   updateHud();
