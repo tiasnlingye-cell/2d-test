@@ -20,6 +20,12 @@ function enterArea(room) {
   });
   run.roots=[];
   run.rootClock=1.5;
+  if(inFoundry()){
+    run.press=null;
+    run.pressClock=1.3;
+    run.vertical=false;
+    if(room.id==='rift')Object.assign(run.enemies[0],{x:1120,y:320,spit:1.5});
+  }
   if(inForest() && room.id==='rift')Object.assign(run.enemies[0],{x:1920,y:768,spit:2});
   notify(room.label+' · 清理敌人后开门',1.8);
 }

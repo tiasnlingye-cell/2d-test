@@ -32,6 +32,7 @@ function finishRun(won) {
   run.result=won
     ? '已完成 5 关 · 关闭裂隙 · 剩余 '+run.gold+' 金币'
     : '第 '+(run.floor+1)+' 关探索中断 · 可从存档继续';
+  if(inFoundry())run.result=won?'机械废都 · 零号重工停机':'探索中断 · 可从上次存档继续';
   if(inForest())run.result=won?'永昼森林 · 古树重获新生':'探索中断 · 可从上次存档继续';
   if(won)storeWorld({won:true});
   run.ending=won ? 1.2 : 1;
@@ -53,6 +54,12 @@ function completeArea() {
   if (room.id==='rift') {
     run.chest={ ...run.plan.reward, open:false, gold:24+run.floor*7 };
     notify('奖励箱已出现，靠近按 E 开启',3.2);
+  } else if(inFoundry()){
+    run.press=null;
+    const gold=room.id==='scrap'?22:8;
+    run.gold+=gold;
+    if(room.id==='repair')run.player.hp=run.character.hp;
+    notify(room.label+' · 金币 +'+gold+(room.id==='repair'?' · 生命恢复':finalUnlocked()?' · 熔炉已开启':''),2.6);
   } else if(inForest()){
     run.gold+=8;
     notify(room.label+' · 金币 +8'+(finalUnlocked()?' · 圣所已开启':''),2.4);
@@ -111,7 +118,7 @@ function useFloorInteraction(action=floorInteraction()) {
     run.gold+=run.chest.gold;
     particleBurst(run.chest.x,run.chest.y,'#ffdb82',18);
     playSignal(false);
-    if (inForest() || run.floor===TOTAL_FLOORS-1) finishRun(true);
+    if (inAdventure() || run.floor===TOTAL_FLOORS-1) finishRun(true);
     else notify('金币 +'+run.chest.gold+' · 前方传送门已解锁',3);
   } else if (action.type==='next') beginFloor(run.floor+1);
   saveWorld();

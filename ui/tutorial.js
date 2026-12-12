@@ -1,6 +1,7 @@
 const guide = document.getElementById('first-floor-guide');
 
 function firstFloorObjective() {
+  if(inFoundry()&&!run.ending)return foundryGoal();
   if(inForest()&&!run.ending)return forestGoal();
   if (run.floor!==0 || run.ending) return '';
   if (run.chest?.open) return '前往发光的传送门，进入第 2 关。';
@@ -19,8 +20,8 @@ function firstFloorObjective() {
 
 function updateFirstFloorGuide() {
   const objective = firstFloorObjective();
-  setText(guide.firstElementChild,inForest()?'森林目标':'首关目标');
+  setText(guide.firstElementChild,inFoundry()?'废都目标':inForest()?'森林目标':'首关目标');
   guide.hidden = !objective;
   setText(guide.lastElementChild,objective);
-  guide.classList.toggle('choose-slot',Boolean(!inForest() && objective && !run.seen.has('cargo') && !run.slot && !run.weapons.some(Boolean)));
+  guide.classList.toggle('choose-slot',Boolean(!inAdventure() && objective && !run.seen.has('cargo') && !run.slot && !run.weapons.some(Boolean)));
 }

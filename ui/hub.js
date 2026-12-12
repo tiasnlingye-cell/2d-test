@@ -427,7 +427,7 @@ function travel(world,snapshot){
   hubControls.inert = true;
   stopHallWalking();
   warp.querySelector('p').textContent='正在前往 · '+worlds[world].title;
-  warp.style.filter=world==='forest'?'hue-rotate(-105deg)':'';
+  warp.style.filter=world==='forest'?'hue-rotate(-105deg)':world==='foundry'?'hue-rotate(140deg)':'';
   warp.hidden = false;
   playSignal(true);
   hall.portalTimer = window.setTimeout(() => {

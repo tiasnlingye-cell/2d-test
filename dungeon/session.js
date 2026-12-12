@@ -41,6 +41,7 @@ function simulateStation(dt) {
     updateWeapons(dt);
     movePlayer(dt);
     if(inForest())forestTick(dt);
+    if(inFoundry())foundryTick(dt);
     if(!run.ending)updateEnemies(dt);
     if (!run.ending) updateProjectiles(dt);
     run.enemies=run.enemies.filter(enemy=>enemy.hp>0);

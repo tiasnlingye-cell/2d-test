@@ -315,3 +315,4 @@
 @media (prefers-reduced-motion:reduce) {
   .portal-cinematic div,.portal-cinematic::after,.projection,.projection-hero,.exhibit.taking canvas { animation:none; }
 }
+.hub .hero-caption { font-size:clamp(13px,1.1vw,16px); white-space:nowrap }

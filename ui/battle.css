@@ -179,3 +179,6 @@
  .stick {width:81px;height:81px;}
  .stick span {width:35px;height:35px;}
 }
+.hud-info .health-row,.hud-info .mana-row { font-size: .875rem }
+.hud-info .hud-station { font-size:.84rem;letter-spacing:.04em }
+.hud-info strong { font-size:1.05rem }
