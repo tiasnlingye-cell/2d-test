@@ -1,0 +1,30 @@
+name: Publish map runtime test 4
+on:
+  push:
+    branches: [release/maps-test4]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/v0.9.2-test.4
+          persist-credentials: false
+      - name: Package and publish test build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = 1d00cf417191948db90a0abf38dcf9a07f7c1366
+          tag=v0.9.2-test.4
+          file=2d-test-$tag.zip
+          git archive --prefix=2d-test-test4/ -o "$file" HEAD
+          unzip -tq "$file"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$file"
+            gh release edit "$tag" --draft=false --prerelease
+          else
+            gh release create "$tag" "$file" --verify-tag --prerelease --title '2d-test · 地图按需加载 · 测试版 4' --notes '仅运行当前地图，优化屏幕外绘制，拆分大厅和存档。战斗中按 F3 查看性能，扩展指南见 maps/README.md。完整解压后打开 index.html，点击大厅时空门选图。按 P 可保存并返回大厅。'
+          fi
