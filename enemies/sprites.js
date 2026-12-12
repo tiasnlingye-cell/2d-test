@@ -1,3 +1,12 @@
+const robotFrames = {
+  scavenger: [71, 107, 340, 345],
+  crusher: [493, 84, 516, 367],
+  cutter: [1047, 49, 469, 415],
+  gunner: [72, 577, 350, 384],
+  scout: [507, 567, 415, 360],
+  sentry: [982, 544, 540, 450]
+};
+
 const slimePixels = [
   '......oooo......',
   '....oohhhhoo....',
@@ -45,7 +54,7 @@ function drawRobot(ctx, enemy) {
   const lean = enemy.disabled > 0 ? 0 : Math.sin(enemy.phase * 1.4) * (spec.charge ? .055 : .025);
   ellipse(ctx, '#08111cc9', x, y + 2, enemy.radius * .95, enemy.radius * .3);
   ctx.globalAlpha = enemy.hit > 0 ? .74 : 1;
-  paintSprite(ctx, robotSheet, robotFrames[enemy.kind], x, y - hover, spec.height, enemy.facing || 1, lean);
+  paintSprite(ctx, currentMap.images.robots, robotFrames[enemy.kind], x, y - hover, spec.height, enemy.facing || 1, lean);
   ctx.globalAlpha = 1;
   if (enemy.hp < spec.hp || spec.guard) {
     fill(ctx, '#211c31', x - enemy.radius, y - spec.height - hover - 8, enemy.radius * 2, 3);

@@ -182,3 +182,10 @@
 .hud-info .health-row,.hud-info .mana-row { font-size: .875rem }
 .hud-info .hud-station { font-size:.84rem;letter-spacing:.04em }
 .hud-info strong { font-size:1.05rem }
+
+/* 性能面板只读，避免挡住点按操作。 */
+#performance-panel {
+  position:absolute; top:34%; left:2%; z-index:3; pointer-events:none;
+  background:#051622ed; border-left:3px solid #93f6c8; color:#defff3;
+  padding:10px 14px; white-space:pre; font:14px/1.6 monospace;
+}

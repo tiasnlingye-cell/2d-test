@@ -1,0 +1,45 @@
+// 新增地图只在此登记入口。这里放纯数据，禁止创建 Image、监听器或定时器。
+// id 同时是目录名和存档标识。scripts 按依赖顺序执行，images 按游戏根目录寻址。
+const worlds = {
+  forest: {
+    title: '永昼森林',
+    code: '01  /  EVERGLOW',
+    guide: '森林目标',
+    description: '点亮日月双坛，唤醒古树守护者。',
+    preview: 'portal/previews/forest.webp',
+    filter: 'hue-rotate(-105deg)',
+    rooms: 7,
+    floors: 1,
+    locks: ['cargo', 'lab'],
+    scripts: ['plan', 'guardian', 'scene', 'rules'],
+    images: { ground: 'maps/forest/glade.png', boss: 'maps/forest/elder.png' },
+  },
+  foundry: {
+    title: '机械废都',
+    code: '02  /  FOUNDRY',
+    guide: '废都目标',
+    description: '恢复东西供电，挑战零号重工。',
+    preview: 'portal/previews/foundry.webp',
+    filter: 'hue-rotate(140deg)',
+    rooms: 7,
+    floors: 1,
+    locks: ['cargo', 'lab'],
+    scripts: ['plan', 'press', 'scene', 'rules'],
+    images: {
+      ground: 'maps/foundry/floor.png',
+      boss: 'maps/foundry/zero.png',
+      robots: 'enemies/robots.webp',
+    },
+  },
+  training: {
+    title: '训练空间站',
+    code: '00  /  TRAINING',
+    guide: '首关目标',
+    description: '原版五关 · 练习武器与角色技能。',
+    preview: 'rooms/hangar.webp',
+    floors: 5,
+    locks: ['cargo', 'lab'],
+    scripts: ['plan', 'scene', 'rules'],
+    images: { robots: 'enemies/robots.webp' },
+  },
+};

@@ -71,7 +71,7 @@ function updateHud() {
     manaBar.style.width=(mana/p.maxMana)*100+'%';
   }
   setText(goldCount,run.gold+' 金币');
-  setText(roomCount,'区域 '+run.cleared.size+' / '+run.plan.rooms.filter(r=>r.wave.length).length);
+  setText(roomCount,'区域 '+run.cleared.size+' / '+run.plan.combatCount);
   const cooldown=Math.ceil(p.skill);
   const remaining=cooldown ? cooldown+'s' : '';
   if (cooldownLabel.textContent!==remaining) {
@@ -125,7 +125,7 @@ function setGamePaused(paused) {
     saveWorld();
     cancelAnimationFrame(frameHandle);
     setText(pauseProgress,worldTitle()+
-      ' · 本关已清 '+run.cleared.size+' / '+run.plan.rooms.filter(r=>r.wave.length).length+' · '+run.gold+' 金币');
+      ' · 本关已清 '+run.cleared.size+' / '+run.plan.combatCount+' · '+run.gold+' 金币');
     resumeButton.focus({preventScroll:true});
   } else { resumeClock(); pauseButton.focus({preventScroll:true}); }
 }

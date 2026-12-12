@@ -7,16 +7,6 @@ function makeSheet(path,width,height) {
 }
 const droneSheet=makeSheet('player/art/drone.webp',157,217);
 const droneFrame=[0,0,157,217];
-const robotSheet=makeSheet('enemies/robots.webp',1536,1024);
-const robotFrames = {
-  scavenger: [71, 107, 340, 345],
-  crusher: [493, 84, 516, 367],
-  cutter: [1047, 49, 469, 415],
-  gunner: [72, 577, 350, 384],
-  scout: [507, 567, 415, 360],
-  sentry: [982, 544, 540, 450]
-};
-
 function paintSprite(ctx, sheet, frame, x, bottom, height, facing = 1, rotation = 0) {
   if (!sheet.complete || !sheet.naturalWidth) return;
   const [sx, sy, sw, sh] = frame;
@@ -26,7 +16,7 @@ function paintSprite(ctx, sheet, frame, x, bottom, height, facing = 1, rotation 
   ctx.rotate(rotation);
   ctx.scale(facing, 1);
   ctx.imageSmoothingEnabled = false;
-  const rx=sheet.naturalWidth/sheet.sourceW, ry=sheet.naturalHeight/sheet.sourceH;
+  const rx=sheet.naturalWidth/(sheet.sourceW || sheet.naturalWidth), ry=sheet.naturalHeight/(sheet.sourceH || sheet.naturalHeight);
   ctx.drawImage(sheet,sx*rx,sy*ry,sw*rx,sh*ry,-width/2,-height,width,height);
   ctx.restore();
 }
