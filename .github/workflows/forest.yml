@@ -1,0 +1,30 @@
+name: Publish forest test 2
+on:
+  push:
+    branches: [release/forest-test2]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/v0.9.2-test.2
+          persist-credentials: false
+      - name: Package and publish test build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = add8a26a2f05deae9ad2139b017c43d8534dc599
+          tag=v0.9.2-test.2
+          file=2d-test-$tag.zip
+          git archive --prefix=2d-test-forest-test2/ -o "$file" HEAD
+          unzip -tq "$file"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$file"
+            gh release edit "$tag" --draft=false --prerelease
+          else
+            gh release create "$tag" "$file" --verify-tag --prerelease --title '2d-test · 时空门与永昼森林 · 测试版 2' --notes '完整解压后打开 index.html，点击大厅时空门选图。按 P 可保存并返回大厅。'
+          fi
